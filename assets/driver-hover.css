@@ -1,0 +1,41 @@
+/* The Driver silhouette under the opening video. Pointing at it (or, on a phone, scrolling it to the middle) lights the driver up:
+   light tubes rush past, the grid runs, the rim glows and a reflection crosses the helmet. Everything rests again when the pointer leaves. */
+.dh{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 24% 74% at 17% 54%,#1156ffb8,#0b45ff57 55%,transparent 100%),linear-gradient(90deg,#030a2ee6 30%,transparent 47%)}
+.dh>*{position:absolute;display:block;pointer-events:none}
+/* the picture sits exactly on the silhouette */
+.dh-man,.dh-glow,.dh-sheen{left:0;top:6.427%;width:32.443%;height:93.573%;background:url("banner-driver.webp") 0 0/100% 100% no-repeat;transform-origin:52% 100%;transform:scale(calc(1.012 + .05*var(--gain)));transition:transform 1.3s cubic-bezier(.16,.8,.24,1)}
+.dh-glow{filter:brightness(0) invert(38%) sepia(98%) saturate(3000%) hue-rotate(196deg) brightness(1.25) blur(15px);opacity:.85}
+.dh-sheen{background:linear-gradient(108deg,transparent 45%,#3fb4ff30 48%,#a8ecff85 50%,#3fb4ff38 51.5%,transparent 54%) 130% 0/300% 100% no-repeat;-webkit-mask:url("banner-driver.webp") 0 0/100% 100% no-repeat;mask:url("banner-driver.webp") 0 0/100% 100% no-repeat;mix-blend-mode:screen}
+.dh-grid{left:-30%;width:110%;top:58%;height:80%;transform:perspective(300px) rotateX(64deg);transform-origin:50% 0;background:linear-gradient(#2f8dff 1.5px,transparent 1.5px) 0 0/100% 46px,linear-gradient(90deg,#2f8dff 1.5px,transparent 1.5px) 50% 0/64px 100%;opacity:.8;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.dh>i{--c:#1fd4ff;left:0;width:26%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#f2fbff 18% 82%,transparent);box-shadow:0 0 9px 1px var(--c),0 0 26px 5px color-mix(in srgb,var(--c) 45%,transparent);transform:translateX(190%)}
+.dh>i:nth-of-type(1){top:9%;--t:1.05s;--d:-.2s}
+.dh>i:nth-of-type(2){top:20%;width:17%;height:2px;--t:.8s;--d:-.55s;--c:#2f6bff}
+.dh>i:nth-of-type(3){top:29%;width:32%;--t:1.25s;--d:-.9s;--c:#ff3b94}
+.dh>i:nth-of-type(4){top:38%;width:14%;height:2px;--t:.7s;--d:-.1s}
+.dh>i:nth-of-type(5){top:46%;--t:.95s;--d:-.7s;--c:#2f6bff}
+.dh>i:nth-of-type(6){top:55%;width:20%;height:2px;--t:.75s;--d:-.35s}
+.dh>i:nth-of-type(7){top:64%;width:30%;--t:1.15s;--d:-.05s}
+.dh>i:nth-of-type(8){top:75%;width:16%;height:2px;--t:.85s;--d:-.6s;--c:#ff3b94}
+.dh>i:nth-of-type(9){top:87%;width:24%;height:2px;--t:.9s;--d:-.25s;--c:#2f6bff}
+@media(prefers-reduced-motion:no-preference){
+ .dh>i{animation:dh-rush var(--t) linear var(--d) infinite paused}
+ .dh-grid{animation:dh-grid .55s linear infinite paused}
+ .dh-glow{animation:dh-glow 1.5s ease-in-out infinite alternate paused}
+ .dh-sheen{animation:dh-sheen 2.6s cubic-bezier(.45,.05,.4,1) infinite paused}
+ .choice:is(:hover,:focus-visible) .dh>*,.follow-scroll .dh>*{animation-play-state:running}
+}
+/* the driver faces right, so the lights come from the right */
+@keyframes dh-rush{from{transform:translateX(230%)}to{transform:translateX(-110%)}}
+@keyframes dh-grid{to{background-position:0 46px,50% 0}}
+@keyframes dh-glow{from{opacity:.6}to{opacity:1}}
+@keyframes dh-sheen{0%{background-position:130% 0}62%,100%{background-position:-40% 0}}
+@media(prefers-reduced-motion:reduce){.dh>*{transition:none}.dh>i:nth-of-type(odd){transform:translateX(28%)}.dh-sheen{display:none}}
+/* title stays white over the blue suit */
+.junction .driver-choice:is(:hover,:focus-visible){--title:#f4fbff}.junction .driver-choice:is(:hover,:focus-visible) h2{text-shadow:0 0 16px #0b45ff,0 0 34px #12a8ff,0 2px 4px #020617}
+.junction .driver-choice:is(:hover,:focus-visible) p{text-shadow:0 0 8px #020617,0 1px 3px #020617}
+/* upright screens: same fit as the silhouette there */
+@media(max-aspect-ratio:6/5),(max-width:760px){.dh{background:radial-gradient(ellipse 44% 60% at 24% 50%,#1156ffb8,#0b45ff57 55%,transparent 100%),#030a2e8c}.dh-man,.dh-glow,.dh-sheen{width:auto;aspect-ratio:656/728}.dh>i{width:38%}.dh-grid{left:-20%;width:140%}}
+@media(max-width:760px){.dh-man,.dh-glow,.dh-sheen{width:49.313%;aspect-ratio:auto}}
+@media(min-width:541px) and (max-width:760px) and (min-aspect-ratio:4/5){.dh-man,.dh-glow,.dh-sheen{width:auto;aspect-ratio:656/728}}
+/* wide screens: fade the silhouettes out before the picture ends */
+@media(min-aspect-ratio:19/10) and (min-width:1100px){.silhouettes{--edge:max(0px,calc(50vw - 101vh));mask-image:linear-gradient(90deg,transparent var(--edge),#000 calc(var(--edge) + 10%),#000 calc(90% - var(--edge)),transparent calc(100% - var(--edge))),linear-gradient(180deg,transparent,#000 14%)}}

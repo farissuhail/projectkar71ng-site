@@ -1,0 +1,19 @@
+/* Reading progress: a small kart drives along the line under the menu and crosses the finish line at the end of the page */
+#kp{position:absolute;left:0;right:0;top:100%;height:14px;z-index:-1;pointer-events:none;--k:47px}header.is-down #kp{background:#020617}
+#kp:before{content:"";position:absolute;inset:auto 0 0;height:2px;background:repeating-linear-gradient(90deg,#4d7de0b3 0 12px,transparent 12px 22px)}
+#kp #pageLine{bottom:0;height:3px}
+.kp-kart{position:absolute;left:0;bottom:1px;width:var(--k);will-change:transform}
+.kp-kart svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 5px #12a8ffb3)}
+.kp-kart .kp-wind{opacity:var(--v,0);transform-origin:0 0}
+.kp-end{position:absolute;right:0;bottom:0;width:30px;height:32px}
+.kp-end:before{content:"";position:absolute;left:0;bottom:0;width:12px;height:12px;background:repeating-conic-gradient(#fff 0 25%,#050b1f 0 50%) 0 0/6px 6px;box-shadow:0 0 8px #12a8ff80}
+.kp-end i{position:absolute;left:12px;bottom:0;width:2px;height:32px;background:#e9f6ff}
+.kp-end b{position:absolute;left:14px;top:0;width:15px;height:11px;background:repeating-conic-gradient(#fff 0 25%,#050b1f 0 50%) 0 0/7.5px 5.5px;transform-origin:0 50%}
+#kp.won .kp-end b{animation:kp-wave .5s ease-in-out infinite alternate}#kp.won .kp-end:before{box-shadow:0 0 16px 3px var(--pink)}
+#kp.won .kp-kart svg{animation:kp-win .6s ease-out}
+@keyframes kp-wave{from{transform:skewY(-9deg) scaleX(1)}to{transform:skewY(11deg) scaleX(.82)}}
+@keyframes kp-win{40%{transform:translateY(-3px) rotate(-9deg)}}
+@media(max-width:1100px){#kp{--k:41px}}
+@media(max-width:760px){#kp{height:13px}.kp-end{height:27px}.kp-end i{height:27px}}
+@media(prefers-reduced-motion:reduce){#kp.won .kp-end b,#kp.won .kp-kart svg{animation:none}}
+@media print{#kp{display:none}}

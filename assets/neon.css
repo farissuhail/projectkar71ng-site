@@ -1,0 +1,61 @@
+/* Neon theme. Project Karting blue leads: electric cyan and deep blue light. Hot pink, red-orange and lime are track-light accents only. */
+:root{--kf:#1fd4ff;--blue:#0fb4ff;--sky:#1fd4ff;--bg:#030717;--deep:#0b45ff;--pink:#ff3b94;--hot:#ff6a3d;--lime:#8dffb8;--hair:#5aa8ff17;--glow:0 0 .22em #12a8ff99,0 0 .8em #0b45ffb3}
+body,body[data-place=landing]{background:#020514}
+/* light-tube streaks */
+.nl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#system>.nl{height:min(100%,900px)}
+.nl-host{isolation:isolate}.nl-host:not(.s3,.last,.opening,.bn,#system){position:relative;overflow:clip}
+/* lettering */
+:is(.kf-stage,.section,.last,.s3,.sy-head,.media-section,.an-head) h2 em,#entry h1 span,#shop .team27 h2 em{color:#35d9ff;text-shadow:var(--glow)}
+.kf-tag:before{background:linear-gradient(90deg,var(--kf) 0 5px,transparent 5px 8px,#3f7bff 8px 13px,transparent 13px 16px,var(--pink) 16px 21px,transparent 21px)}
+.brand .mark{box-shadow:0 0 20px #12a8ff8c}
+/* grounds: near-black blue with light spilling in */
+#start{background:var(--mesh),radial-gradient(ellipse 55% 46% at 84% 22%,#0b45ff5c,transparent 72%),radial-gradient(ellipse 34% 30% at 6% 98%,#ff3b942b,transparent 72%),linear-gradient(#01030d,#050d2b 62%,#030820)}
+.s3{background:radial-gradient(ellipse 34% 52% at 80% 48%,#0b45ff66,transparent 74%),radial-gradient(ellipse 44% 13% at 60% 94%,#ff3b9440,transparent 74%),var(--mesh),linear-gradient(#01030d,#050c29 60%,#02061a)}
+.s3-kart{background:radial-gradient(ellipse 40% 50% at 78% 50%,#0b45ff61,transparent 74%),radial-gradient(ellipse 46% 14% at 66% 95%,#ff3b9447,transparent 74%),var(--mesh),linear-gradient(#030823,#01030d)}
+#system{background:radial-gradient(ellipse 34% 40% at 50% 50%,#0b45ff66,transparent 74%),radial-gradient(ellipse 30% 34% at 88% 34%,#ff3b942b,transparent 74%),radial-gradient(ellipse 30% 34% at 10% 34%,#ff6a3d1f,transparent 74%),linear-gradient(#01030d,#040a24 50%,#01030d)}
+.an{background:var(--mesh),radial-gradient(ellipse 50% 24% at 90% 2%,#0b45ff52,transparent 74%),linear-gradient(#030823,#040b26)}
+#machine{background:var(--mesh),linear-gradient(#01030d,#020617)}
+.race,.race-centre{background:var(--mesh),radial-gradient(ellipse 46% 40% at 82% 16%,#0b45ff57,transparent 74%),linear-gradient(160deg,#040a24,#02051a)}
+#shop{background:var(--mesh),radial-gradient(ellipse 50% 30% at 10% 6%,#0b45ff57,transparent 72%),radial-gradient(ellipse 34% 24% at 96% 40%,#ff3b9421,transparent 72%),#020617}
+#helmet{background:var(--mesh),radial-gradient(ellipse 42% 58% at 20% 42%,#0b45ff66,transparent 72%),radial-gradient(ellipse 24% 40% at 46% 82%,#ff3b942e,transparent 72%),#020617}
+#international{background:var(--mesh),linear-gradient(115deg,#040a26,#0a2a8c 130%)}
+#community{background:none}
+.kf-expand,#study{background:var(--mesh),#040a22}
+footer,.footer-grid{background:#040a22}
+/* buttons and controls */
+.kf-cta,.btn.cyan{background:linear-gradient(100deg,#2fe0ff,#12b6ff);color:#010b1f;filter:drop-shadow(0 0 11px #12a8ff7a);transition:filter .2s,background-color .2s}
+.kf-cta:hover,.btn.cyan:hover{background:var(--pink);color:#16000a;filter:drop-shadow(0 0 16px #ff3b94a6)}
+body[data-place=landing] header .top{border-color:#2fa9ff;background:#041037a6}body[data-place=landing] header .top:hover{background:var(--pink);border-color:var(--pink);color:#16000a}
+#pageLine{height:3px;background:linear-gradient(90deg,var(--deep),var(--kf) 55%,var(--pink));box-shadow:0 0 12px #12a8ffb3}
+header{background:#020617e6}body[data-place=landing] header{background:linear-gradient(180deg,#020617f5,#020617b0 65%,transparent)}body[data-place=landing] header.is-down{background:#020617}
+#nav>a[aria-current]{text-shadow:0 0 14px #12a8ff}
+.s3-tools>div,.sy-pick{border-color:#2a55c4;background:#050d2ed9}:is(.s3-tools,.sy-pick) button+button{border-color:#1c3b8c}:is(.s3-tools,.sy-pick) button:hover{background:#0f2a75}:is(.s3-tools,.sy-pick) button[aria-pressed=true]:not(#sy-auto){background:var(--kf);color:#010b1f;box-shadow:0 0 20px #12a8ff73}
+.s3-tag{background:#040b28eb;border-color:var(--pink);box-shadow:0 0 22px #ff3b9459}.s3-tag:before,.s3-tag:after{background:var(--pink)}.s3-tag:after{box-shadow:0 0 0 3px #040b28,0 0 0 4px var(--pink),0 0 16px 4px var(--pink)}
+/* cards */
+.levels article,.tech-grid article,.community-grid article,.products article,.eventgrid article{border-color:#2450b8;background:linear-gradient(150deg,#0a1f5e,#050c2a 62%)}
+:is(.levels,.tech-grid,.community-grid,.products,.eventgrid) article:after{background:var(--pink)}
+:is(.levels,.tech-grid,.community-grid,.products,.eventgrid) article:hover{border-color:var(--kf)}
+/* lap analysis: blue is your lap, pink is where time goes */
+.an-board{border-color:#2450b8;background:#030820;box-shadow:0 0 70px #0b45ff38}
+:is(.an-bar,.an-kpi,.an-main,.an-table,.an-scrub,.an-charts),.an-kpi>div+div,.an-kpi>div:nth-child(n+3){border-color:#17306f}
+.an-charts svg{background:#050d2c}.an-charts .cz rect{fill:#0b1c52}.an-charts .tick{stroke:#17306f}
+.is-worst dd,.an-why li.flag b{color:#ff6aae}.an td.loss{color:#ff86bd}.an-why li.flag{border-color:var(--pink)}.an-why li{border-color:#2450b8}.an td.gain,.an td.bestsec,.an-why li b{color:var(--lime)}
+.an tr.is-on{background:#0c2467}#an-delta .c.lap{stroke:var(--pink)}#an-delta .area{fill:#ff3b942e}
+#an-map .road{stroke:#1d3a80}#an-map .seg{stroke:#071033}#an-map .seg.bad{stroke:#96124f}#an-map .seg.mid{stroke:#451238}#an-map .seg.good{stroke:#0c5140}
+#an-map .tn circle{fill:#030820;stroke:#5a7fd6}#an-map .tn.mid circle{stroke:#ff6aae}#an-map .tn.bad circle{fill:var(--pink);stroke:var(--pink)}#an-map .tn.bad text{fill:#16000a}#an-map .tn.bad .mg{fill:#ff86bd}.an-key .k-bad:before{background:#c21a68}
+.an-focus{background:linear-gradient(120deg,#2fe0ff,#12b0ff)}
+/* connected graphic */
+#system .c-lead{--c:#ff8a4d}#system .c-lag{--c:#ff6aae}#system .c-kart{--c:#1fd4ff}#system .c-track{--c:#7ea2ff}#system .c-coach{--c:#8dffb8}
+.sy-top{background:linear-gradient(100deg,#2fe0ff,#12b0ff);border:0;color:#010b1f;box-shadow:0 0 30px #12a8ff,0 0 100px #0b45ff}
+.sy-coach{border-color:var(--lime);background:#031420f2;box-shadow:0 0 34px #8dffb84d}.sy-coach b{color:var(--lime)}.sy-h b{text-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent),0 0 5px #02080e}
+@media(max-width:900px){.s3,.s3-kart{background:radial-gradient(ellipse 80% 30% at 62% 44%,#0b45ff66,transparent 74%),radial-gradient(ellipse 60% 22% at 14% 62%,#ff3b942e,transparent 74%),var(--mesh),linear-gradient(#01030d,#050c29 60%,#02061a)}}
+/* hero: the real night film graded towards club blue, pink light from the right */
+.neon-grade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#0b45ff,#1163ff 52%,#c81e8c);mix-blend-mode:color;opacity:.66}
+.opening:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 56% at 0% 40%,#0b45ff73,transparent 74%),radial-gradient(ellipse 34% 46% at 100% 34%,#ff3b9459,transparent 74%);mix-blend-mode:screen}
+.opening>.nl{z-index:0;mix-blend-mode:screen}
+:is(input,select,textarea){background-color:#071036}
+body[data-place=landing] .last{background:linear-gradient(90deg,#020617 4%,#05103ab8 68%,#02061780)}
+.neon-grade,.opening:after,.opening>.nl{mask-image:linear-gradient(180deg,#000 52%,transparent 98%)}
+.silhouettes:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a86ff 40%,#2a62ff 58%,#ff2f8e 84%);mix-blend-mode:color}
+@media(max-aspect-ratio:6/5),(max-width:760px){.junction .driver-choice:before{filter:hue-rotate(24deg) saturate(1.7) brightness(1.25)}.junction .machine-choice:before{filter:hue-rotate(142deg) saturate(1.7) brightness(1.35)}}

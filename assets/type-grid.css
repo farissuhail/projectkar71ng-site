@@ -1,0 +1,89 @@
+/* Lettering: Saira (SIL Open Font License, see fonts/Saira-OFL.txt). One family, three widths: wide headlines, normal text, tight data. */
+@font-face{font-family:Saira;src:url("fonts/saira.woff2") format("woff2");font-style:normal;font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+@font-face{font-family:Saira;src:url("fonts/saira-italic.woff2") format("woff2");font-style:italic;font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{--cell:clamp(40px,6.25vw,96px);--hair:#7fd6ff12;
+ --mesh:linear-gradient(90deg,var(--hair) 1px,transparent 1px) 50% 0/var(--cell) var(--cell),linear-gradient(var(--hair) 1px,transparent 1px) 50% 0/var(--cell) var(--cell);
+ --cut:14px;--chamfer:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+body{font-family:Saira,Arial,sans-serif}
+h3,h4,.kf-expand>summary strong{font-stretch:112%;font-weight:650;letter-spacing:-.012em!important}
+#entry h1,.choice h2,.kf-stage h2,.section h2,.last h2,.media-section h2,#shop .team27 h2{font-family:Saira,Arial,sans-serif;font-stretch:125%;font-weight:760;letter-spacing:-.03em;line-height:.98}
+#entry h1{transform:none;font-weight:800;font-size:clamp(46px,min(5.9vw,9.4svh),142px)}
+.kf-stage h2{font-size:clamp(46px,5.5vw,92px)}
+.section h2,.last h2{font-size:clamp(38px,4.3vw,76px)}
+#shop .team27 h2{font-size:clamp(36px,4.2vw,68px)}
+.choice h2{font-size:clamp(38px,min(4.1vw,7svh),94px)}
+.kf-tag,.kf-free,.kf-credit,.kf-more-label,.section-label,.tag,.venue,.kf-event small,.kf-date span{font-family:Saira,Arial,sans-serif;font-stretch:100%;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.kf-event small{letter-spacing:.06em;text-transform:none}
+.kf-event strong,.team27-total strong{font-stretch:125%;font-weight:760;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.film-trigger b,#clock,.kf-frame button small{font-variant-numeric:tabular-nums;font-stretch:100%}
+.brand .word{font-stretch:125%;font-weight:850;letter-spacing:-.045em;font-size:21px}
+.brand .word small{font-stretch:125%;font-weight:600;letter-spacing:.26em}
+.brand .mark{font-stretch:112%;font-weight:850;letter-spacing:-.07em}
+.stage{font-stretch:125%;font-weight:200;letter-spacing:-.03em;color:#7fb4cf}
+.btn,.kf-cta,.kf-link,.tabs button,.team27-views button,.kf-choices button,header nav a,header summary{font-stretch:106%;font-weight:650}
+
+/* Grid ground */
+#start{background:var(--mesh),radial-gradient(ellipse 65% 49% at 79% 35%,#07304787,transparent),linear-gradient(#000407,#05121f 67%,#05101a)}
+.race,.race-centre{background:var(--mesh),linear-gradient(160deg,#06111d,#030911)}
+#shop{background:var(--mesh),radial-gradient(ellipse at 18% 10%,#0a2539,transparent 57%),#030b12}
+#helmet{background:var(--mesh),radial-gradient(ellipse 60% 70% at 24% 46%,#0b3148,transparent 70%),#030b12}
+#international{background:var(--mesh),linear-gradient(115deg,#04101b,#0a2739)}
+#machine{background:var(--mesh),linear-gradient(#01060c,#02060b)}
+.kf-expand{background:var(--mesh),#030e18}
+#study{background:var(--mesh),#06101b}
+
+/* Wireframe scenes */
+.g3{position:absolute;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.g3.on{opacity:1}
+.g3-host{position:relative;isolation:isolate;overflow:clip}
+.g3-host>.g3{z-index:-1}
+#entry .g3{inset:auto 0 0;width:100%;height:46%;z-index:-2;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(transparent 14%,#000 52%);mask-image:linear-gradient(transparent 14%,#000 52%)}
+.g3-race{top:0;right:0;width:min(56%,900px);height:clamp(300px,33vw,520px)}
+.g3-globe{top:50%;left:55.6%;translate:-50% -50%;width:min(56vw,760px);aspect-ratio:1;height:auto}
+.g3-globe.on{opacity:.5}
+.eventgraphic span{font-family:Saira,Arial,sans-serif;font-stretch:125%;font-style:italic;font-weight:760;letter-spacing:-.03em}
+.g3-wheel{top:0;right:calc((100% - var(--kf-width))/2);width:clamp(260px,29vw,430px);aspect-ratio:1;height:auto}
+.last .g3{inset:auto 0 0;width:100%;height:78%;z-index:-2}
+.last .k71-lastart{mix-blend-mode:screen}
+#helmet{overflow:clip}
+.k71-helmet-view{position:relative}
+.k71-helmet-view svg{position:relative}
+.k71-helmet-view .g3{left:-14%;width:128%;top:-4%;height:122%}
+#racing .splithead p,#community .splithead p{align-self:end}
+@media(min-width:901px){
+ #racing .splithead,#community .splithead{grid-template-columns:minmax(0,1fr);gap:16px;min-height:clamp(270px,25vw,400px);align-content:end}
+ #racing .splithead p,#community .splithead p{max-width:46ch}
+}
+
+/* Machined edges */
+.btn,.kf-cta{border-radius:0}
+.btn.cyan,.btn.white,.kf-cta{clip-path:var(--chamfer);--cut:9px}
+.btn:is(.cyan,.white):focus-visible,.kf-cta:focus-visible{outline:3px solid #fff!important;outline-offset:-5px!important}
+.btn.cyan:focus-visible,.btn.white:focus-visible,.kf-cta:focus-visible{outline-color:#00121f!important}
+.team27-actions .team27-add,body[data-place=landing] header .top{clip-path:none;border-radius:0;font-weight:600}
+.levels article,.tech-grid article,.community-grid article,.products article,.finder,.demo-console,.cart-strip,.eventcard{border-radius:0}
+.levels article,.tech-grid article,.community-grid article,.products article,.eventgrid article{position:relative;border:1px solid #2a4f66;background:linear-gradient(150deg,#0c2131,#071320 60%);--cut:20px;clip-path:var(--chamfer)}
+:is(.levels,.tech-grid,.community-grid,.products,.eventgrid) article:before,:is(.levels,.tech-grid,.community-grid,.products,.eventgrid) article:after{content:"";position:absolute;width:29px;height:2px;background:var(--kf);transform:rotate(45deg);pointer-events:none;z-index:2}
+:is(.levels,.tech-grid,.community-grid,.products,.eventgrid) article:before{top:9px;right:-5px}
+:is(.levels,.tech-grid,.community-grid,.products,.eventgrid) article:after{bottom:9px;left:-5px}
+.team27-stage{clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.kf-film{clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.tabs button,.team27-views,.team27-views button,.team27-step button,.team27-badge,#topics a,dialog,input,select,textarea,.k71-helmet-row :is(select,input){border-radius:0}
+
+@media(max-width:900px){
+ .g3-race{width:100%;height:auto;aspect-ratio:1.75;top:14px}
+ #racing>.wrap{padding-top:52vw}
+ #community{padding-top:44vw}.g3-wheel{right:0;width:44vw;top:22px}
+ .g3-globe{left:auto;right:-26%;top:0;translate:0 -6%;width:92vw}.g3-globe.on{opacity:.5}
+}
+@media(max-width:760px){
+ #entry h1{font-size:clamp(36px,min(9.6vw,6.8svh),64px)}
+ .choice h2{font-size:clamp(23px,6.2vw,44px)}.machine-choice h2{font-size:min(6vw,44px)}
+ .kf-stage h2{font-size:clamp(35px,9.6vw,58px)}
+ .section h2,.last h2{font-size:clamp(31px,8.5vw,52px)}
+ #shop .team27 h2{font-size:clamp(30px,8.6vw,54px)}
+ .brand{gap:8px}.brand .word,body header .nav .brand .word{font-size:17px}body header .nav .brand .word small{font-size:8px}
+ .kf-tag,.kf-free,.section-label{font-size:12px}
+}
+@media(max-width:380px){.kf-stage h2{font-size:33px}.section h2,.last h2{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.g3{transition:none}}
