@@ -534,12 +534,18 @@ header .nav nav#nav.open{max-height:calc(100svh - 64px);overflow-y:auto}
     <label><input type="radio" name="rounds" value="3" checked><span><b>3</b> rounds</span></label><label><input type="radio" name="rounds" value="5"><span><b>5</b> rounds</span></label><label><input type="radio" name="rounds" value="7"><span><b>7</b> rounds</span></label><label><input type="radio" name="rounds" value="10"><span><b>10</b> rounds</span></label></div>
     <div class="ch-facts"><p><strong>8 laps in every race.</strong> Pick the number of rounds you can commit to.</p><ul><li><b>HBC</b> <span>Horizon Beranang Circuit</span></li><li><b>Pinnacle</b> <span>Pinnacle Kart</span></li><li><b>LYL</b> <span>LYL International</span></li></ul><div class="ch-inc"><strong>Included in the race price</strong><ul><li>Circuit ticket</li><li>Medal</li><li>Gift</li><li>Souvenirs</li></ul></div><p class="ch-tbc">Race dates and entry prices are still to be confirmed.</p></div></div></fieldset>
   <fieldset class="ch-step"><legend><b>2</b> Report</legend><p class="ch-lead">Every report is made from the circuit’s lap time sheet. You don’t need a data logger.</p>
+   <button type="button" class="ch-move" id="ch-move">Pause the graphs</button>
    <div class="ch-tiers">
     <div class="ch-tier"><label><input type="radio" name="report" value="Basic" checked><span class="ch-name">Basic</span><strong>RM10</strong><small>per report</small></label><svg class="f1" data-ch="1" viewBox="0 0 360 258" role="img" aria-label="Sample race: a dial with the best lap of 66.8 seconds, a trace of eight laps against the average, and a strip with every lap time"></svg><h3>How did I do?</h3><ul><li>Best lap</li><li>Average lap</li><li>Finishing position</li><li>In-race improvement</li><li>Championship points</li></ul><button type="button" class="kf-link" data-sample="1" aria-label="See the Basic sample">See the sample ↗︎</button></div>
     <div class="ch-tier"><label><input type="radio" name="report" value="Intermediate"><span class="ch-name">Intermediate</span><strong>RM50</strong><small>per report</small></label><svg class="f1" data-ch="2" viewBox="0 0 360 312" role="img" aria-label="Sample race: your eight laps against the racer ahead, a pace heatmap against P14 and P1, and the gap to the fastest pace at the start, middle and end"></svg><h3>Where do I lose time?</h3><p>Everything in Basic, plus:</p><ul><li>3-lap consistency</li><li>Gap to the racer ahead</li><li>Gap to the fastest lap</li><li>Start, middle and end pace</li><li>Cost of your slowest lap</li></ul><button type="button" class="kf-link" data-sample="2" aria-label="See the Intermediate sample">See the sample ↗︎</button></div>
     <div class="ch-tier"><label><input type="radio" name="report" value="Advanced"><span class="ch-name">Advanced</span><strong>RM100</strong><small>per report</small></label><svg class="f1" data-ch="3" viewBox="0 0 360 404" role="img" aria-label="Sample race: the gap to the leader for all 20 racers on every lap, the racers around P15, and the 0.14 seconds a lap needed to reach P14"></svg><h3>What do I do next?</h3><p>Everything in Intermediate, plus:</p><ul><li>Position on every lap</li><li>Total time lost</li><li>Clean laps</li><li>Season trend</li><li>Time needed to gain a place</li></ul><button type="button" class="kf-link" data-sample="3" aria-label="See the Advanced sample">See the sample ↗︎</button></div>
    </div></fieldset>
-  <fieldset class="ch-step"><legend><b>3</b> Coach</legend><p class="ch-lead">Two track sessions of 10 minutes each, at the same level as your report.</p>
+  <fieldset class="ch-step ch-step3"><legend><b>3</b> Coach</legend>
+   <div class="ch-film ch-film3"><video id="coachVideo" muted loop playsinline preload="none" poster="assets/coach-loop.webp" src="assets/coach-loop.mp4" aria-label="Karts following cones through a corner in daylight"></video><button type="button" data-toggle="coachVideo"></button></div><p class="ch-lead">Two track sessions of 10 minutes each, at the same level as your report.</p>
+   <div class="ch-sample">
+    <div class="ch-sample-view"><video id="sampleVideo" muted loop playsinline preload="none" width="1024" height="576" poster="assets/coach-sample.webp" src="assets/coach-sample.mp4" aria-label="Blue kart going through a corner marked with cones, in slow motion"></video><svg viewBox="0 0 1024 576" aria-hidden="true"><g id="ch-box"><path/><path class="ln"/></g></svg><span class="ch-sample-tag" aria-hidden="true">Entry</span><button type="button" data-toggle="sampleVideo"></button></div>
+    <div class="ch-sample-copy"><h3>Coaching sample</h3><p>One corner, three things to look at together after your session. Tap one to stop the video there.</p>
+     <div class="ch-cues"><button type="button" data-cue="0" aria-pressed="false"><b>Entry</b><span>Did you finish braking in time?</span></button><button type="button" data-cue="1" aria-pressed="false"><b>Apex</b><span>How close is your kart to the kerb?</span></button><button type="button" data-cue="2" aria-pressed="false"><b>Exit</b><span>Can you accelerate without correcting?</span></button></div></div></div>
    <div class="ch-coach">
     <label><input type="radio" name="coach" value="One racer"><span><strong>RM150</strong><b>One racer</b><small>Two 10-minute track sessions</small><small class="ch-not">Circuit ticket not included</small></span></label><label><input type="radio" name="coach" value="Group of five"><span><strong>RM500</strong><b>Group of five</b><small>RM100 each when you come as five</small><small class="ch-not">Circuit ticket not included</small></span></label><label><input type="radio" name="coach" value="Not yet" checked><span><strong>Later</strong><b>Not yet</b><small>See your report first, then decide</small></span></label>
    </div></fieldset>
@@ -788,7 +794,7 @@ const sampleDrivers=[{kart:'71',name:'Demo Driver A',best:49.382},{kart:'24',nam
 
 const bg=$('#heroVideo'),toggle=$('#heroToggle'),feature=$('#featureVideo'),film=$('#film'),player=$('#fullVideo')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const day=$('#dayVideo'),crew=$('#crewVideo'),newbie=$('#newbieVideo'),previews=[bg,crew,day,newbie]
+const day=$('#dayVideo'),crew=$('#crewVideo'),newbie=$('#newbieVideo'),coach=$('#coachVideo'),sample=$('#sampleVideo'),previews=[bg,crew,day,newbie,coach,sample]
 const small=matchMedia('(max-width: 760px)').matches?'-small':''
 newbie.poster='assets/newbie-loop'+small+'.webp';newbie.src='assets/newbie-loop'+small+'.mp4'
 // background videos always start by themselves; only the visitor's own pause button stops one
@@ -797,7 +803,7 @@ function playClip(v){const promise=v.play();if(promise)promise.catch(()=>paintCo
 function paintControl(v){
  if(!previews.includes(v))return
  const b=v===bg?toggle:$('[data-toggle="'+v.id+'"]')
- b.setAttribute('aria-label',(v.paused?'Play':'Pause')+' '+(v===bg?'night race':v===crew?'community':v===newbie?'newbie race':'onboard')+' preview')
+ b.setAttribute('aria-label',(v.paused?'Play':'Pause')+' '+(v===bg?'night race':v===crew?'community':v===newbie?'newbie race':v===coach?'coaching background':v===sample?'coaching sample':'onboard')+' preview')
  if(v===bg)b.querySelector('path').setAttribute('d',v.paused?'M5 3v18l16-9z':'M5 3h5v18H5zm9 0h5v18h-5z')
  else b.textContent=v.paused?'▶︎':'Ⅱ'
 }
