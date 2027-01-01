@@ -40,7 +40,7 @@
  pattern.onchange=()=>svg.querySelectorAll('[data-pattern]').forEach(g=>g.toggleAttribute('hidden',g.dataset.pattern!==pattern.value))
  num.oninput=()=>{num.value=num.value.replace(/\D/g,'');document.getElementById('helmet-digits').textContent=num.value}
  document.getElementById('helmet-send').onclick=()=>{
-  const text='Helmet idea: '+picked.base+' base, '+picked.accent.toLowerCase()+' accent, '+pattern.selectedOptions[0].text.toLowerCase()+' pattern, '+picked.visor.toLowerCase()+' visor'+(num.value?', number '+num.value:'')+'.'
+  const text=window.k71Lang?.now==='ms'?'Idea helmet: asas '+k71T(picked.base).toLowerCase()+', aksen '+k71T(picked.accent).toLowerCase()+', corak '+k71T(pattern.selectedOptions[0].text).toLowerCase()+', visor '+k71T(picked.visor).toLowerCase()+(num.value?', nombor '+num.value:'')+'.':'Helmet idea: '+picked.base+' base, '+picked.accent.toLowerCase()+' accent, '+pattern.selectedOptions[0].text.toLowerCase()+' pattern, '+picked.visor.toLowerCase()+' visor'+(num.value?', number '+num.value:'')+'.'
   const box=document.getElementById('message')
   if(!box.value||box.value===lastPrefill){box.value=text;lastPrefill=text}
   else if(!box.value.includes(text))box.value+='\n'+text

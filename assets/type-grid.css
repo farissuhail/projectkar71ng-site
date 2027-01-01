@@ -7,16 +7,16 @@
 body{font-family:Saira,Arial,sans-serif}
 h3,h4,.kf-expand>summary strong{font-stretch:112%;font-weight:650;letter-spacing:-.012em!important}
 #entry h1,.choice h2,.kf-stage h2,.section h2,.last h2,.media-section h2,#shop .team27 h2{font-family:Saira,Arial,sans-serif;font-stretch:125%;font-weight:760;letter-spacing:-.03em;line-height:.98}
-#entry h1{transform:none;font-weight:800;font-size:clamp(46px,min(5.9vw,9.4svh),142px)}
-.kf-stage h2{font-size:clamp(46px,5.5vw,92px)}
-.section h2,.last h2{font-size:clamp(38px,4.3vw,76px)}
-#shop .team27 h2{font-size:clamp(36px,4.2vw,68px)}
-.choice h2{font-size:clamp(38px,min(4.1vw,7svh),94px)}
+#entry h1{transform:none;font-weight:800;font-size:clamp(44px,min(4.96vw,7.9svh),119px)}
+.kf-stage h2{font-size:clamp(44px,4.62vw,77px)}
+.section h2,.last h2{font-size:clamp(36px,3.61vw,64px)}
+#shop .team27 h2{font-size:clamp(35px,3.53vw,57px)}
+.choice h2{font-size:clamp(36px,min(3.44vw,5.88svh),79px)}
 .kf-tag,.kf-free,.kf-credit,.kf-more-label,.section-label,.tag,.venue,.kf-event small,.kf-date span{font-family:Saira,Arial,sans-serif;font-stretch:100%;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .kf-event small{letter-spacing:.06em;text-transform:none}
 .kf-event strong,.team27-total strong{font-stretch:125%;font-weight:760;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .film-trigger b,#clock,.kf-frame button small{font-variant-numeric:tabular-nums;font-stretch:100%}
-.brand .word{font-stretch:125%;font-weight:850;letter-spacing:-.045em;font-size:21px}
+.brand .word{font-stretch:125%;font-weight:850;letter-spacing:-.045em;font-size:18.5px}
 .brand .word small{font-stretch:125%;font-weight:600;letter-spacing:.26em}
 .brand .mark{font-stretch:112%;font-weight:850;letter-spacing:-.07em}
 .stage{font-stretch:125%;font-weight:200;letter-spacing:-.03em;color:#7fb4cf}
@@ -77,13 +77,13 @@ h3,h4,.kf-expand>summary strong{font-stretch:112%;font-weight:650;letter-spacing
  .g3-globe{left:auto;right:-26%;top:0;translate:0 -6%;width:92vw}.g3-globe.on{opacity:.5}
 }
 @media(max-width:760px){
- #entry h1{font-size:clamp(36px,min(9.6vw,6.8svh),64px)}
- .choice h2{font-size:clamp(23px,6.2vw,44px)}.machine-choice h2{font-size:min(6vw,44px)}
- .kf-stage h2{font-size:clamp(35px,9.6vw,58px)}
- .section h2,.last h2{font-size:clamp(31px,8.5vw,52px)}
- #shop .team27 h2{font-size:clamp(30px,8.6vw,54px)}
- .brand{gap:8px}.brand .word,body header .nav .brand .word{font-size:17px}body header .nav .brand .word small{font-size:8px}
+ #entry h1{font-size:clamp(35px,min(8.06vw,5.71svh),54px)}
+ .choice h2{font-size:clamp(20px,5.21vw,37px)}.machine-choice h2{font-size:min(5.28vw,38.72px)}
+ .kf-stage h2{font-size:clamp(34px,8.06vw,49px)}
+ .section h2,.last h2{font-size:clamp(30px,7.14vw,44px)}
+ #shop .team27 h2{font-size:clamp(26.5px,7.22vw,45px)}
+ .brand{gap:8px}.brand .word,body header .nav .brand .word{font-size:16px}body header .nav .brand .word small{font-size:8px}
  .kf-tag,.kf-free,.section-label{font-size:12px}
 }
-@media(max-width:380px){.kf-stage h2{font-size:33px}.section h2,.last h2{font-size:29px}}
+@media(max-width:380px){.kf-stage h2{font-size:28px}.section h2,.last h2{font-size:25.5px}}
 @media(prefers-reduced-motion:reduce){.g3{transition:none}}

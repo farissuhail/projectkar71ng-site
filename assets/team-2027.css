@@ -1,8 +1,8 @@
 #shop{background:radial-gradient(ellipse at 18% 10%,#0a2539,transparent 57%),#030b12;color:#f4f9fe;padding-top:clamp(38px,4.6vw,80px)}
 #shop .team27{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-areas:"gallery head" "gallery info";column-gap:clamp(32px,4.5vw,86px);align-content:center}
 .team27-head{grid-area:head;align-self:end}
-#shop .team27 h2{font-size:clamp(42px,5.15vw,81px);margin:19px 0 17px;letter-spacing:-.06em;line-height:.96;font-style:italic;text-wrap:nowrap}
-.team27-head p{font-size:clamp(16px,1.22vw,21px);font-weight:700;margin:0;line-height:1.45}
+#shop .team27 h2{font-size:clamp(40px,4.33vw,68px);margin:19px 0 17px;letter-spacing:-.06em;line-height:.96;font-style:italic;text-wrap:nowrap}
+.team27-head p{font-size:clamp(15px,1.02vw,18.5px);font-weight:700;margin:0;line-height:1.45}
 .team27-gallery{grid-area:gallery;display:flex;flex-direction:column;min-width:0;margin:0;align-self:stretch;justify-content:center}
 .team27-stage{width:100%;position:relative;isolation:isolate;overflow:hidden;background:#06131d;aspect-ratio:1.27;max-height:680px;touch-action:pan-y pinch-zoom}
 .team27-stage:after{content:"";position:absolute;bottom:0;left:0;right:0;height:25%;background:linear-gradient(transparent,#01091495);pointer-events:none}
@@ -15,17 +15,17 @@
 .team27-views button[aria-pressed=true]{background:var(--kf);color:#03121d}
 .team27 button:focus-visible,.team27 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .team27-info{grid-area:info;align-self:start}
-.team27-copy{color:#c0d4e1;max-width:47ch;font-size:clamp(16px,1.1vw,19px);line-height:1.5;margin:9px 0 23px}
+.team27-copy{color:#c0d4e1;max-width:47ch;font-size:clamp(15px,0.92vw,16.5px);line-height:1.5;margin:9px 0 23px}
 .team27-price{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .team27-price button{background:#081722;display:flex;align-items:center;justify-content:space-between;gap:5px;font-weight:650;color:#d4e5f2;border:1px solid #365265;padding:15px clamp(12px,1.15vw,23px);border-radius:3px;transition:color .22s,background .22s,border-color .22s}
 .team27-price button[aria-pressed=true]{color:#67e4ff;border-color:var(--kf);background:#082b3b;box-shadow:inset 0 -2px var(--kf)}
-.team27-price button strong{font-size:clamp(19px,1.55vw,28px);font-weight:950;letter-spacing:-.045em;font-style:italic}
+.team27-price button strong{font-size:clamp(16.5px,1.3vw,24.5px);font-weight:950;letter-spacing:-.045em;font-style:italic}
 .team27-note{color:#aec5d7;margin:14px 0 19px;line-height:1.55;font-size:14px}
 .team27-note time{color:#f0f7fc;white-space:nowrap;font-weight:650}
 .team27-actions{display:flex;gap:10px;flex-wrap:wrap}
-.team27-actions .btn{font-size:15px;flex:1 1 auto;padding:14px;min-height:48px}
+.team27-actions .btn{font-size:14.5px;flex:1 1 auto;padding:14px;min-height:48px}
 .team27-actions a{gap:10px}
-.team27-actions a span{font-size:20px;line-height:1}
+.team27-actions a span{font-size:17.5px;line-height:1}
 .team27-actions .team27-add{color:#e7f6ff;border:1px solid #517182;background:none}
 .team27-actions .team27-add[aria-pressed=true]{color:var(--kf);border-color:#2d97aa}
 .team27-more{margin:clamp(48px,5vw,88px) 0 24px}
@@ -37,13 +37,13 @@
 #team27-live{display:block;color:#97e7ff;font-size:14px;line-height:1.5}
 #team27-live:not(:empty){margin-top:10px}
 #team27-live button{font-weight:700;color:white;padding:5px 0;margin-left:8px;text-decoration:underline;border:0;background:none}
-#basket .cartrow{gap:12px;align-items:center;font-size:15px}
+#basket .cartrow{gap:12px;align-items:center;font-size:14.5px}
 #basket .cartrow button{flex-shrink:0}
 @media(hover:hover){.team27-price button:hover,.team27-actions .team27-add:hover{border-color:var(--kf);color:var(--kf)}.team27-views button[aria-pressed=false]:hover{color:var(--kf)}}
 @media(min-width:901px) and (max-width:1160px){#shop .team27{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.team27-stage{aspect-ratio:1.04}.team27-price button{padding:12px}.team27-actions .btn{font-size:14px;padding:12px 9px}}
 @media(max-width:900px){
  #shop .team27{grid-template-columns:1fr;grid-template-areas:"head" "gallery" "info";max-width:680px;margin:auto}
- #shop .team27 h2{font-size:clamp(36px,9.3vw,72px);margin:16px 0 12px}
+ #shop .team27 h2{font-size:clamp(35px,7.81vw,60px);margin:16px 0 12px}
  .team27-gallery{margin:21px 0 4px}
  .team27-stage{aspect-ratio:1.45}
  .team27-stage[data-view=front] img{transform:translate(40%,-11%) scale(1.6)}
@@ -56,8 +56,8 @@
  .team27-price{gap:9px}
  .team27-price button{padding:13px 12px}
  .team27-note{font-size:13px}
- .team27-head p{font-size:15px}
+ .team27-head p{font-size:14.5px}
  #shop .cart-strip .btn{width:100%}
 }
-@media(max-width:365px){.team27-price button{font-size:14px;padding:12px 9px}.team27-price button strong{font-size:17px}}
+@media(max-width:365px){.team27-price button{font-size:14px;padding:12px 9px}.team27-price button strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.team27-stage img,.team27 button{transition:none}}

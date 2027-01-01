@@ -1,0 +1,6 @@
+.lang{display:inline-flex;flex:none;border:1px solid #2f5f9e;background:#050b1fcc}
+.lang button{border:0;background:none;color:#b9cbe6;font-weight:700;font-size:13px;line-height:1;min-width:40px;min-height:38px;padding:0 9px}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed=true]{background:#25cfff;color:#04101f}
+.lang button:focus-visible{outline-offset:-3px}
+@media(max-width:760px){.lang{margin-left:auto}.lang button{min-width:34px;min-height:44px;padding:0 6px;font-size:12px}}

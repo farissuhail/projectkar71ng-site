@@ -45,11 +45,11 @@
  const add=$1('.team27-add'),wa=$1('#team27-wa'),notice=$1('#team27-live'),KEY='Premium Edition 2027 team shirt'
  const saved=()=>cart.find(x=>x.startsWith(KEY))
  function refresh(){
-  const total=rows.reduce((t,r)=>t+r.n*r.rm,0),list=rows.filter(r=>r.n).map(r=>r.fit+' x '+r.n).join(', ')
+  const bm=window.k71Lang?.now==='ms',total=rows.reduce((t,r)=>t+r.n*r.rm,0),list=rows.filter(r=>r.n).map(r=>r.fit+' x '+r.n).join(', ')
   for(const r of rows){r.el.querySelector('output').textContent=r.n;r.el.querySelector('[data-step="-1"]').disabled=!r.n;r.el.querySelector('[data-step="1"]').disabled=r.n>=50}
   $1('#team27-total').textContent='RM'+total
   wa.setAttribute('aria-disabled',String(!total));wa.tabIndex=total?0:-1
-  wa.href='https://wa.me/60199170171?text='+encodeURIComponent('Hi Project KAR71NG! Is the '+KEY+' still available?\n'+list+'\nCampaign price total: RM'+total+'\nPlease confirm availability, sizes and the current price. Thank you!')
+  wa.href='https://wa.me/60199170171?text='+encodeURIComponent(bm?'Hai Project KAR71NG! Adakah baju pasukan Premium Edition 2027 masih ada?\n'+list.replace('Adult','Dewasa').replace('Kids','Kanak-kanak')+'\nJumlah harga kempen: RM'+total+'\nTolong sahkan ketersediaan, saiz dan harga semasa. Terima kasih!':'Hi Project KAR71NG! Is the '+KEY+' still available?\n'+list+'\nCampaign price total: RM'+total+'\nPlease confirm availability, sizes and the current price. Thank you!')
   const item=KEY+': '+list+' (campaign price total RM'+total+', to be confirmed)',had=saved()
   add.disabled=!total&&!had
   add.setAttribute('aria-pressed',String(had===item))
@@ -62,6 +62,6 @@
   add.onclick=()=>{const rest=cart.filter(x=>!x.startsWith(KEY));cart=had===item||!total?rest:[...rest,item];saveCart();refresh()}
  }
  for(const r of rows)r.el.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{r.n=Math.max(0,Math.min(50,r.n+Number(b.dataset.step)));refresh()})
- document.getElementById('modal').addEventListener('close',refresh)
+ document.getElementById('modal').addEventListener('close',refresh);addEventListener('k71lang',refresh)
  refresh()
 })()
