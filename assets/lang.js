@@ -13,7 +13,7 @@
   [/^(Basic|Intermediate|Advanced) report$/,m=>'Report '+m[1]],
   [/^(RM\d+) per report$/,m=>m[1]+' setiap report'],
   [/^(One racer|Group of five), (Basic|Intermediate|Advanced) level$/,(m,t)=>t(m[1])+', tahap '+m[2]],
-  [/^(Lap \d+|RM\d+|SODI RX?T?\d+|GX\d+|[\d.,×\/ ]+(mm|cm³|Nm|kW \/ [\d.]+ hp))$/,m=>m[0]],
+  [/^(Lap \d+|RM\d+|GX\d+|[\d.,×\/ ]+(mm|cm³|Nm|kW \/ [\d.]+ hp))$/,m=>m[0]],
   [/^Demo Driver ([A-E])$/,m=>'Pemandu Demo '+m[1]],
   [/^([A-Z][a-z ]+) \+ ([A-Z][a-z ]+)$/,(m,t)=>t(m[1])+' + '+t(m[2])],
   [/^Turn (\d+)$/,m=>'Selekoh '+m[1]],
@@ -52,9 +52,9 @@
   [/^([A-C]) · (.+)$/,(m,t)=>m[1]+' · '+t(m[2])],
   [/^(\d\d) (.+)$/,(m,t)=>m[1]+'  '+t(m[2])],
   [/^(.+) lesson$/,(m,t)=>'Pelajaran '+t(m[1])],
-  [/^(RT8|RT10|RX8) · Technical notes$/,m=>m[1]+' · Nota teknikal'],
+  [/^(Standard|Adjustable|Guarded) · Technical notes$/,(m,t)=>t(m[1])+' · Nota teknikal'],
   [/^Honda (GX\d+) data$/,m=>'Data Honda '+m[1]],
-  [/^(Gear|RT8|RT10|RX8) \/ (\d+) of (\d+)$/,m=>`${m[1]==='Gear'?'Kelengkapan':m[1]} / ${m[2]} daripada ${m[3]}`]]
+  [/^(Gear|Standard|Adjustable|Guarded) \/ (\d+) of (\d+)$/,(m,t)=>`${m[1]==='Gear'?'Kelengkapan':t(m[1])} / ${m[2]} daripada ${m[3]}`]]
  const sizes=s=>s.replace('Adult','Dewasa').replace('Kids','Kanak-kanak')
  const EDGE=/^([\s←↑↓→↗↘↶✓▶×\uFE0E\uFE0F]*)([^]*?)([\s←↑↓→↗↘✓▶×\uFE0E\uFE0F]*)$/,memo=[new Map(),new Map()]
  function find(s,st){const w=word(s,st);if(w!==undefined)return w
