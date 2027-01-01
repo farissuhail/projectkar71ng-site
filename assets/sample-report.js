@@ -236,7 +236,7 @@ const sm=app.querySelector('#sim');if(sm){const u=()=>{const v=+sm.value,r=m.bes
 }
 
 const box=document.getElementById('sample-report');
-function make(){const host=document.createElement('div');host.dataset.ownLang='';const r=host.attachShadow({mode:'open'});r.innerHTML='<link rel="stylesheet" href="assets/sample-report.css"><div class="rp" tabindex="-1"></div>';pane=app=r.querySelector('.rp');box.append(host);
+function make(){const host=document.createElement('div');host.dataset.ownLang='';const r=host.attachShadow({mode:'open'});r.innerHTML='<link rel="stylesheet" href="assets/sample-report.css?v=db76e9fc8e"><div class="rp" tabindex="-1"></div>';pane=app=r.querySelector('.rp');box.append(host);
  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('shut' in b.dataset)return box.close();if(b.dataset.lang)return window.k71Lang.set(b.dataset.lang=='bm'?'ms':'en');if(b.dataset.tier)S.tier=+b.dataset.tier;else if(b.dataset.race){S.race=+b.dataset.race;S.trk=null;S.ghost=0}else if(b.dataset.trk){S.trk=+b.dataset.trk;S.ghost=0}else if(b.dataset.ghost)S.ghost=+b.dataset.ghost;else return;const k=['tier','race','trk','ghost'].find(k=>b.dataset[k]),sel=`[data-${k}="${b.dataset[k]}"]`,n=[...app.querySelectorAll(sel)].indexOf(b),y=b.getBoundingClientRect().top;render();const c=app.querySelectorAll(sel)[n];if(c){pane.scrollTop+=c.getBoundingClientRect().top-y;c.focus({preventScroll:true})}if(b.dataset.top){pane.scrollTop=0;app.querySelector('[data-tier="'+S.tier+'"]').focus({preventScroll:true})}})}
 function open(tier=1){if(!app)make();S.tier=tier;render();if(!box.open)box.showModal();pane.scrollTop=0}
 addEventListener('k71lang',()=>{S.lang=window.k71Lang.now==='ms'?'bm':'en';if(app&&box.open)render()});
